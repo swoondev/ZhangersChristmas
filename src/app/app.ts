@@ -31,6 +31,8 @@ export class App {
     } else if (entered === 'wise') {
       this.destination.set('lee');
       this.error.set('');
+    } else if (/\d/.test(entered)) {
+      this.error.set('Try rounding to 2 decimal places! :)');
     } else {
       this.error.set('Sorry, try again! :)');
     }
