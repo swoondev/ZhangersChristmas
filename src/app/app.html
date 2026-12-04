@@ -170,6 +170,123 @@
       padding: 0.5rem;
     }
   }
+
+  .chat-shell {
+    width: min(100%, 900px);
+    min-height: min(760px, calc(100dvh - 48px));
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    z-index: 1;
+    padding: 28px;
+    box-sizing: border-box;
+    border: 1px solid #1cff81;
+    background: rgba(6, 13, 9, 0.96);
+  }
+
+  .chat-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(28, 255, 129, 0.35);
+  }
+
+  .chat-header h1 {
+    margin: 0;
+    color: #d1ffe2;
+    font-size: clamp(20px, 4vw, 28px);
+  }
+
+  .chat-transcript {
+    flex: 1;
+    min-height: 280px;
+    max-height: 58dvh;
+    overflow-y: auto;
+    padding: 20px 4px;
+  }
+
+  .chat-message {
+    max-width: 82%;
+    margin: 0 0 18px;
+    padding: 12px;
+    border-left: 2px solid #1cff81;
+    background: rgba(28, 255, 129, 0.055);
+  }
+
+  .chat-message.user-message {
+    margin-left: auto;
+    text-align: right;
+  }
+
+  .chat-message p {
+    color: #d1ffe2;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+
+  .chat-form {
+    padding-top: 16px;
+    border-top: 1px solid rgba(28, 255, 129, 0.25);
+  }
+
+  .chat-form label {
+    display: block;
+    margin-bottom: 8px;
+    color: #65ffab;
+  }
+
+  .chat-input-row {
+    display: flex;
+    align-items: center;
+    border: 1px solid #22633e;
+    background: #030806;
+  }
+
+  .chat-prompt {
+    padding: 0 12px;
+    color: #1cff81;
+  }
+
+  .chat-input-row input {
+    flex: 1;
+    min-width: 0;
+    height: 50px;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #a8ffc9;
+    caret-color: #1cff81;
+    font: inherit;
+  }
+
+  .chat-input-row button {
+    align-self: stretch;
+    padding: 0 12px;
+    border: 0;
+    border-left: 1px solid #22633e;
+    background: #0dcf65;
+    color: #031007;
+    font: inherit;
+    letter-spacing: 1px;
+    cursor: pointer;
+  }
+
+  .chat-input-row button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  @media (max-width: 480px) {
+    .chat-shell {
+      min-height: calc(100dvh - 32px);
+      padding: 20px 16px;
+    }
+
+    .chat-input-row button {
+      padding: 0 8px;
+    }
+  }
 </style>
 
 @if (!destination()) {
@@ -276,6 +393,47 @@
         </p>
         <p class="letter-copy">-Your youngest sibling, Teng</p>
       <button class="back-button" type="button" (click)="backToPassword()">Back</button>
+    </section>
+  </main>
+} @else if (destination() === 'christmas') {
+  <main class="destination-page chat-page">
+    <section class="chat-shell" aria-labelledby="chat-heading">
+      <header class="chat-header">
+        <div>
+          <p class="chat-eyebrow">[ SECURE NODE // LOCAL AI ]</p>
+          <h1 id="chat-heading">Secret Terminal</h1>
+        </div>
+        <span class="chat-status"><span aria-hidden="true"></span> ONLINE</span>
+      </header>
+
+      <div class="chat-transcript" role="log" aria-live="polite" aria-relevant="additions">
+        @for (message of chatMessages(); track $index) {
+          <article class="chat-message" [class.user-message]="message.role === 'user'">
+            <span class="message-label">{{ message.role === 'user' ? 'YOU' : 'BOT' }}</span>
+            <p>{{ message.content }}</p>
+          </article>
+        }
+      </div>
+
+      <form class="chat-form" (submit)="$event.preventDefault(); sendChatMessage()">
+        <label for="chat-input">Send a message</label>
+        <div class="chat-input-row">
+          <span class="chat-prompt" aria-hidden="true">&gt;</span>
+          <input
+            #chatInputField
+            id="chat-input"
+            name="message"
+            type="text"
+            [value]="chatInput()"
+            (input)="chatInput.set(chatInputField.value)"
+            placeholder="Type your message..."
+            autocomplete="off"
+          />
+          <button type="submit" [disabled]="!chatInput().trim()">SEND</button>
+        </div>
+      </form>
+
+      <button class="back-button chat-back-button" type="button" (click)="backToPassword()">Back to password</button>
     </section>
   </main>
 } @else {
