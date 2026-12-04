@@ -1,0 +1,297 @@
+<style>
+  :host {
+    --bright-blue: oklch(51.01% 0.274 263.83);
+    --electric-violet: oklch(53.18% 0.28 296.97);
+    --french-violet: oklch(47.66% 0.246 305.88);
+    --vivid-pink: oklch(69.02% 0.277 332.77);
+    --hot-red: oklch(61.42% 0.238 15.34);
+    --orange-red: oklch(63.32% 0.24 31.68);
+
+    --gray-900: oklch(19.37% 0.006 300.98);
+    --gray-700: oklch(36.98% 0.014 302.71);
+    --gray-400: oklch(70.9% 0.015 304.04);
+
+    --red-to-pink-to-purple-vertical-gradient: linear-gradient(
+      180deg,
+      var(--orange-red) 0%,
+      var(--vivid-pink) 50%,
+      var(--electric-violet) 100%
+    );
+
+    --red-to-pink-to-purple-horizontal-gradient: linear-gradient(
+      90deg,
+      var(--orange-red) 0%,
+      var(--vivid-pink) 50%,
+      var(--electric-violet) 100%
+    );
+
+    --pill-accent: var(--bright-blue);
+
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+      Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
+      "Segoe UI Symbol";
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    display: block;
+    height: 100dvh;
+  }
+
+  h1 {
+    font-size: 3.125rem;
+    color: var(--gray-900);
+    font-weight: 500;
+    line-height: 100%;
+    letter-spacing: -0.125rem;
+    margin: 0;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  main {
+    width: 100%;
+    min-height: 100%;
+  }
+
+  .password-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    padding: 0 1rem;
+  }
+
+  .password-card {
+    background: white;
+    border-radius: 1rem;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    max-width: 400px;
+    padding: 2rem;
+    width: 100%;
+  }
+
+  .lock-icon {
+    display: block;
+    margin: 0 auto 1.5rem;
+    width: 3rem;
+    height: 3rem;
+  }
+
+  .lock-icon svg {
+    width: 100%;
+    height: 100%;
+    fill: var(--gray-400);
+  }
+
+  h1 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    text-align: center;
+  }
+
+  .subtitle {
+    color: var(--gray-700);
+    font-size: 0.875rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+  }
+
+  label {
+    color: var(--gray-900);
+    display: block;
+    font-size: 0.875rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .password-field {
+    align-items: center;
+    background: var(--gray-100);
+    border: 1px solid var(--gray-300);
+    border-radius: 0.5rem;
+    display: flex;
+    margin-bottom: 1rem;
+    padding: 0.5rem;
+  }
+
+  .password-field input {
+    background: transparent;
+    border: none;
+    color: var(--gray-900);
+    flex: 1;
+    font-size: 1rem;
+    padding: 0.5rem;
+  }
+
+  .password-field button {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+  }
+
+  .continue-button {
+    background: var(--bright-blue);
+    border: none;
+    border-radius: 0.5rem;
+    color: white;
+    cursor: pointer;
+    font-size: 1rem;
+    padding: 0.75rem;
+    width: 100%;
+  }
+
+  .continue-button:hover {
+    background: var(--electric-violet);
+  }
+
+  .status {
+    color: var(--gray-900);
+    font-size: 0.875rem;
+    margin-top: 1rem;
+    text-align: center;
+  }
+
+  @media (max-width: 400px) {
+    .password-card {
+      padding: 1.5rem;
+    }
+
+    h1 {
+      font-size: 1.25rem;
+    }
+
+    .subtitle {
+      font-size: 0.75rem;
+    }
+
+    .continue-button {
+      padding: 0.5rem;
+    }
+  }
+</style>
+
+@if (!destination()) {
+  <main class="password-page">
+    <section class="password-card" aria-labelledby="password-heading">
+      <div class="lock-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M7.5 10V7.5a4.5 4.5 0 0 1 9 0V10" />
+          <rect x="5" y="10" width="14" height="11" rx="3" />
+          <path d="M12 14v3" />
+        </svg>
+      </div>
+
+      <h1 id="password-heading">Merry Christmas Zhangers!</h1>
+      <p class="subtitle">Enter your secret password to continue
+        (lowercase letters)</p>
+      <form (submit)="$event.preventDefault(); continueWithPassword()">
+        <label for="password">Password</label>
+        <div class="password-field">
+          <input
+            #passwordInput
+            id="password"
+            name="password"
+            [type]="visible() ? 'text' : 'password'"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+            required
+            (input)="password.set(passwordInput.value); error.set('')"
+          />
+          <button
+            class="visibility-button"
+            type="button"
+            (click)="visible.update(value => !value)"
+            [attr.aria-label]="visible() ? 'Hide password' : 'Show password'"
+            [attr.aria-pressed]="visible()"
+          >
+            @if (visible()) {
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="m3 3 18 18M10.6 10.6a2 2 0 0 0 2.8 2.8" />
+                <path d="M9.9 4.24A10.9 10.9 0 0 1 12 4c5.5 0 9 8 9 8a17 17 0 0 1-2.1 3.19M6.61 6.61C4.24 8.2 3 12 3 12s3.5 8 9 8a9.7 9.7 0 0 0 4.39-1.05" />
+              </svg>
+            } @else {
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M3 12s3.5-8 9-8 9 8 9 8-3.5 8-9 8-9-8-9-8Z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            }
+          </button>
+        </div>
+
+        <button class="continue-button" type="submit">Continue</button>
+
+        @if (error()) {
+          <p class="error-status" role="alert">{{ error() }}</p>
+        }
+      </form>
+    </section>
+  </main>
+} @else if (destination() === 'sylas') {
+  <main class="destination-page destination-sylas">
+    <section class="destination-card" aria-labelledby="sylas-heading">
+      <div class="gift-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <rect x="3" y="8" width="18" height="13" rx="2" />
+          <path d="M12 8v13M3 12h18M12 8H7.5A2.5 2.5 0 1 1 12 5.5V8Zm0 0h4.5A2.5 2.5 0 1 0 12 5.5V8Z" />
+        </svg>
+      </div>
+      <h1 id="sylas-heading">Happy Birthday, Sylas!</h1>
+      <p class="destination-copy">Congratulations, you cracked the code.(I think I owe you this gift! 😊) Hope you enjoyed the first part of your gift! -Uncle Teng</p>
+      <button class="gift-button" type="button" (click)="redirectToSylasGift()">The second part of your gift</button>
+      <button class="back-button" type="button" (click)="backToPassword()">Back</button>
+    </section>
+  </main>
+} @else if (destination() === 'zara') {
+  <main class="destination-page destination-zara">
+    <section class="destination-card" aria-labelledby="zara-heading">
+      <div class="gift-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <rect x="3" y="8" width="18" height="13" rx="2" />
+          <path d="M12 8v13M3 12h18M12 8H7.5A2.5 2.5 0 1 1 12 5.5V8Zm0 0h4.5A2.5 2.5 0 1 0 12 5.5V8Z" />
+        </svg>
+      </div>
+      <h1 id="zara-heading">Happy Birthday, Zara!</h1>
+      <p class="destination-copy">Congratulations, you cracked the code. Hope you enjoyed the first part of your gift! -Uncle Teng</p>
+      <button class="gift-button" type="button" (click)="redirectToZaraGift()">The second part of your gift</button>
+      <button class="back-button" type="button" (click)="backToPassword()">Back</button>
+    </section>
+  </main>
+} @else if (destination() === 'lee') {
+  <main class="destination-page letter-page">
+    <section class="letter-card" aria-labelledby="lee-heading">
+      <h1 id="lee-heading">Dear Lee,</h1>
+      <p class="letter-copy">Merry Christmas, and Happy New Year Lee!</p>
+      <p class="letter-copy">Lee, your such an incredible light for our family. I would've never guessed that you'd be the voice of
+        reason in our family. Your calm, confident, collected wisdom has been a guiding light for me. Through your example, I've
+        gained a great perspective on parenting. Trusting your kids to make the right decisions, and learning from the wrong ones. Only
+        guiding them from the decisions that will really hurt them but listening to them and helping them understand what went wrong with
+        the bad ones. I can see how much more critical they are thinking when it comes to their decisions. You've really inspired me there,
+        I really hope I can emulate your approach when I have my own.</p>
+        <p class="letter-copy">Aside from your children, I love where you're at! You are owning your life, owning yourself, and the confidence
+          is radiating. I love to see my sister blooming through new seasons in her life. Last but not least, thank you for remembering family,
+          and taking the time to visit us. It means so much, and it brings so much happiness to me, and definitely to the rest of the family.
+          I love you Lee, and I hope you have a wonderful Christmas and New Years.
+        </p>
+        <p class="letter-copy">-Your youngest sibling, Teng</p>
+      <button class="back-button" type="button" (click)="backToPassword()">Back</button>
+    </section>
+  </main>
+} @else {
+  <main class="destination-page letter-page">
+    <section class="letter-card" aria-labelledby="letter-two-heading">
+      <h1 id="letter-two-heading">Dear Tommy,</h1>
+      <p class="letter-copy">Merry Christmas, and Happy New Year Tommy!</p>
+      <p class="letter-copy">Just wanted to say thank you for everything you do for Lee.
+        I know we don't talk much, and age gap makes that difficult, but I just want you to now that I appreciate you. As i've grown
+        up more, i'm beginning to see the disconnect betweeen my brothers and my brother-in-laws. Maybe it doesn't matter
+        much, and i'm not asking you to be more engaged in any type of way, but I just want you to know that
+        you're a brother to me. Even though we've had our limited interactions, you've always been a positive
+        light in my life and more importantly my sister's life - and thats more than anything I can ask for from you.</p>
+        <p class="letter-copy">Oh, and I am so sorry for leaving such a mess back at your place in Conneticut when I stayed with you guys
+        during the family vacation. Thanks for being cool, and I hope you join us for the next summer cabin trip!</p>
+      <button class="back-button" type="button" (click)="backToPassword()">Back</button>
+    </section>
+  </main>
+}
