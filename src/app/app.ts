@@ -31,8 +31,15 @@ export class App {
     } else if (entered === 'wise') {
       this.destination.set('lee');
       this.error.set('');
+    } else if (entered.includes('w') && entered.includes('e')) {
+      this.error.set('Not quite ilee!');
+    }else if (entered.includes('flare') || entered.includes('fire') || entered.includes('mirror')) {
+      this.error.set('Nice try Zara, but not quite!');
+    }
+    else if (entered.includes('radio')) {
+      this.error.set('Very close Zara!!');
     } else if (/\d/.test(entered)) {
-      this.error.set('Try rounding to 2 decimal places! :)');
+      this.error.set('Try rounding to 2 decimal places Sylas! :)');
     } else {
       this.error.set('Sorry, try again! :)');
     }
