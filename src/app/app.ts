@@ -22,8 +22,8 @@ export class App {
   ]);
 
   // Replace these placeholder URLs with the real gift links.
-  private readonly sylasGiftLink = 'https://example.com/sylas-gift';
-  private readonly zaraGiftLink = 'https://example.com/zara-gift';
+  private readonly sylasGiftLink = 'https://www.amazon.com/g/WXZMG35J4C8LAG?t=SvL&asin=B07PCMWTSG';
+  private readonly zaraGiftLink = 'https://www.amazon.com/g/EJML2L4BSNFSA2?t=SvL&asin=B07PCMWTSG';
 
   protected continueWithPassword(): void {
     const entered = this.password().trim().toLowerCase();
